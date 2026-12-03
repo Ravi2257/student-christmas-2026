@@ -1,0 +1,1 @@
+{ "name": "Student Christmas Celebration", "short_name": "Christmas 2026", "start_url": "./index.html", "display": "standalone", "background_color": "#041d17", "theme_color": "#041d17", "icons": [{ "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -1,0 +1,4 @@
+tools/lyrics.backup.js
+tools/__pycache__/
+*.pyc
+
