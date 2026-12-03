@@ -20,10 +20,11 @@ SITE.contact = {
 };
 
 SITE.form = {
-  // PASTE YOUR FORM ADDRESS HERE. Until you do, the form tells visitors
-  // honestly that it is not open yet. See README, "Turn on the prayer form".
-  // Example:  endpoint: "https://formspree.io/f/abcdwxyz",
-  endpoint: "",
+  // Where messages are sent (Web3Forms). Messages arrive by email at the
+  // address you signed up with. The access key is public by design.
+  // Leave endpoint "" to close the form; it then shows a phone number instead.
+  endpoint: "https://api.web3forms.com/submit",
+  accessKey: "34df2045-f742-4c6d-ad6d-d5490ea4f421",
 
   title: "Prayer & Feedback",
   intro: "We would love to hear from you. Share a prayer request, testimony, encouragement, or feedback with us.",

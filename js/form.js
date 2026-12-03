@@ -19,7 +19,7 @@
         ${ready() ? "" : `<p class="notice" role="status">This form is not open yet, so messages cannot be sent from here. Please call <a href="${tel(SITE.contact.youth.phone)}">${esc(SITE.contact.youth.phone)}</a> and we will gladly pray with you.</p>`}
         ${fields.map(field).join("")}
         <div class="f wide"><label for="f-message">Prayer Request or Feedback <span class="req">required</span></label><textarea id="f-message" name="message" rows="6" maxlength="3000" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <div class="f wide send"><button class="btn berry" type="submit"${ready() ? "" : " disabled"}><span class="b-t">Send</span><span class="spin" aria-hidden="true"></span></button><p class="status" role="alert"></p></div>
       </form>`,
     mounted() { opened = Date.now(); }
@@ -52,13 +52,17 @@
     status.textContent = "";
     if (!ready() || btn.disabled) return;
     const bad = validate(form); if (bad) { bad.focus(); return; }
-    if (form.elements._gotcha.value || Date.now() - opened < 2500) { status.textContent = "Please wait a moment and press Send again."; return; }
+    if (form.elements.botcheck.checked || Date.now() - opened < 2500) { status.textContent = "Please wait a moment and press Send again."; return; }
     btn.disabled = true; form.classList.add("busy"); form.querySelector(".b-t").textContent = "Sending";
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
     try {
-      const body = new FormData(form); body.append("_subject", "Prayer or feedback: " + SITE.event.name);
+      const body = new FormData(form);
+      body.append("subject", "Prayer or feedback: " + SITE.event.name);
+      body.append("from_name", SITE.event.name + " website");
+      if (F.accessKey) body.append("access_key", F.accessKey);
       const res = await fetch(F.endpoint, { method: "POST", body, headers: { Accept: "application/json" }, signal: stop.signal, referrerPolicy: "strict-origin" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || reply.success === false) throw new Error(reply.message || "HTTP " + res.status);
       form.outerHTML = `<div class="done" tabindex="-1" role="status">${ICON.star}<h2>${esc(F.successTitle)}</h2><p>${esc(F.successText)}</p><a class="more" href="#/">Back to Home ${ICON.arrow}</a></div>`;
       document.querySelector(".done").focus();
     } catch (err) {
