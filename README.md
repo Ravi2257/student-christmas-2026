@@ -15,6 +15,14 @@ Double-click `index.html`. For the full experience (offline mode, keep-screen-on
 **3. Put it online.** Go to https://app.netlify.com/drop and drag the whole `student-christmas-2026` folder onto the page. Cloudflare Pages and GitHub Pages also work. Use HTTPS (all three do): keep-screen-on and offline mode need it. GitHub Pages ignores `_headers`.
 Then, in `index.html`, change `og:image` from `assets/share.jpg` to the full web address so link previews show the picture.
 
+## Live site and QR code
+- Live: https://ravi2257.github.io/student-christmas-2026/
+- Print files in `qr-print/`: `qr-code.svg` (vector, any size), `qr-code-print.png` (10 in at 300 dpi), `qr-card-5x7.pdf` / `.png` (ready-to-print 5x7 card).
+- The QR code holds only the web address, which never changes. Edit the site as often as you like and the printed code keeps working. It stops only if the GitHub repo is renamed or deleted.
+
+## Publish a change
+Edit files in `content/`, then double-click `PUBLISH.bat`. It stamps a new version so phones load the fresh copy, then commits and pushes. The live site updates in about a minute.
+
 ## Change the content
 See `EDITING-GUIDE.md`. You only ever edit the five files in `content/`.
 

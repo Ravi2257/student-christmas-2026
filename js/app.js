@@ -107,5 +107,5 @@
     location: { "@type": "Place", name: SITE.contact.church.name, address: SITE.contact.church.addressLine1 + ", " + SITE.contact.church.addressLine2 }, organizer: { "@type": "Organization", name: SITE.contact.youth.name, url: SITE.contact.youth.instagramUrl } });
   document.head.appendChild(ld);
 
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
 })();
