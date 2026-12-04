@@ -29,7 +29,7 @@ In `lyrics.js`, find the song and type between the two backticks. Blank line bet
     [Verse 1]
     first line
     ` },
-      { label: "English letters", lang: "te-Latn", text: `...` }
+      { label: "English", lang: "te-Latn", text: `...` }
     ],
 
 With two versions, people get a button to switch. An empty text shows "Lyrics coming soon".
@@ -48,3 +48,13 @@ Change `title` in `songs.js` and it updates everywhere. The singers' names are o
 
 ## Re-import lyrics from Word
 Double-click `IMPORT-LYRICS.bat`. It replaces the songs it finds, so re-do any hand edits. The old file is kept as `tools/lyrics.backup.js`.
+## People with a photo (Elders)
+
+`content/schedule.js`, at the bottom: `SITE.people` holds each person's name, church role and photo
+(`assets/people/`). A program item shows the photo when it has `person: "bill"` (or another name from that list).
+The Home page section heading is `peopleEyebrow` / `peopleHeading` in `content/event.js`.
+
+## Updating the lyrics
+
+Double-click **IMPORT-LYRICS.bat**. It reads `Downloads\WBC\WBC Student Christmas Songs.docx`, fills in every song
+(Telugu songs get two tabs, తెలుగు and English; the carols get one heading per carol), then asks whether to put it live.

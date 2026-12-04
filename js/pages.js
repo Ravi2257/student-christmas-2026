@@ -10,6 +10,10 @@
   const cue = s => s.versions.length ? `View Lyrics ${ICON.arrow}` : s.singAlong ? "Lyrics coming soon" : "Special song";
   const songLink = s => `#/songs/${encodeURIComponent(s.id)}`;
   P.cue = cue;
+  const PEOPLE = SITE.people || {};
+  const who = it => it.person && PEOPLE[it.person];
+  const roleLine = p => [p.role, p.church].filter(Boolean).map(esc).join('<i aria-hidden="true"> · </i>');
+  const featured = () => SITE.schedule.slice().sort((a, b) => a.displayOrder - b.displayOrder).filter(who);
 
   /* torn paper edge between a dark and a light section */
   function tear(cls) {
@@ -101,11 +105,22 @@
       </div>
     </section>
 
+    ${featured().length ? `<section class="elders" data-section="${esc(E.peopleEyebrow || "With us")}">
+      <div class="wrap">
+        <div class="elders-h">${eyebrow("03", E.peopleEyebrow || "With us")}<h2 class="rv split">${split(E.peopleHeading || "Sharing with us")}</h2></div>
+        <div class="elders-l">${featured().map((it, i) => { const p = who(it); return `
+          <figure class="elder rv" style="--d:${i * 120}ms">
+            <div class="elder-pic"><img src="${esc(p.photo)}" alt="${esc(p.name)}" width="720" height="900" loading="lazy"></div>
+            <figcaption><span class="elder-part">${ICON[it.category] || ICON.star}${esc(it.title)}</span><b>${esc(p.name)}</b><span class="elder-role">${[p.role, p.church].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</span></figcaption>
+          </figure>`; }).join("")}</div>
+      </div>
+    </section>` : ""}
+
     <section class="sing" data-section="Sing" data-drift>
       <p class="giant" aria-hidden="true"><span>Sing</span> <span>Noel</span> <span>Gloria</span></p>
       <div class="wrap sing-in">
-        <div class="sing-t">${eyebrow("03", "Songs")}<h2 class="rv split">${split("Sing with us")}</h2><p class="rv">Tap a song and the words open, ready to sing. Large text, no zooming.</p><a class="btn gold rv" href="#/songs">All songs</a></div>
-        <ol class="sing-l">${DATA.songs.filter(s => s.singAlong).map((s, i) => `<li class="rv" style="--d:${i * 70}ms"><a href="${songLink(s)}"><small class="n">${s.number ? String(s.number).padStart(2, "0") : ICON.star}</small><span>${esc(s.title)}</span><small>${esc(s.language)}</small>${ICON.arrow}</a></li>`).join("")}</ol>
+        <div class="sing-t">${eyebrow(featured().length ? "04" : "03", "Songs")}<h2 class="rv split">${split("Sing with us")}</h2><p class="rv">Tap a song and the words open, ready to sing. Large text, no zooming.</p><a class="btn gold rv" href="#/songs">All songs</a></div>
+        <ol class="sing-l">${DATA.songs.filter(s => s.singAlong || s.versions.length).map((s, i) => `<li class="rv" style="--d:${i * 70}ms"><a href="${songLink(s)}"><small class="n">${s.number ? String(s.number).padStart(2, "0") : ICON.star}</small><span>${esc(s.title)}</span><small>${esc(s.language)}</small>${ICON.arrow}</a></li>`).join("")}</ol>
       </div>
     </section>
 
@@ -125,7 +140,7 @@
         <div class="part-h">${p.anchor ? `<div class="rv"><p class="big-time">${esc(p.anchor.time.replace(/ (AM|PM)/, ""))}<small>${esc(p.anchor.time.match(/AM|PM/) || "")}</small></p><h2>${esc(p.anchor.title)}</h2>${p.anchor.timeNote ? `<span class="a-note">${esc(p.anchor.timeNote)}</span>` : ""}</div>` : ""}</div>
         <ol class="seq" data-fill>${p.items.map(it => {
           const s = it.song;
-          const body = `<span class="mark">${ICON[it.category] || ICON.star}</span><span class="it">${s && s.number ? `<span class="it-k">Song ${s.number}</span>` : ""}<span class="it-t">${esc(it.title)}</span>${s && s.subtitle ? `<span class="it-s"${te(s.subtitle)}>${esc(s.subtitle)}</span>` : ""}${it.description ? `<span class="it-s">${esc(it.description)}</span>` : ""}${s && it.category === "carols" ? `<span class="it-s">${esc(s.language)}</span>` : ""}${it.participants ? `<span class="it-p">${esc(it.participants)}</span>` : ""}</span>`;
+          const body = `<span class="mark">${ICON[it.category] || ICON.star}</span><span class="it">${s && s.number ? `<span class="it-k">Song ${s.number}</span>` : ""}<span class="it-t">${esc(it.title)}</span>${s && s.subtitle ? `<span class="it-s"${te(s.subtitle)}>${esc(s.subtitle)}</span>` : ""}${it.description ? `<span class="it-s">${esc(it.description)}</span>` : ""}${s && it.category === "carols" ? `<span class="it-s">${esc(s.language)}</span>` : ""}${who(it) ? `<span class="it-who"><img src="${esc(who(it).face)}" alt="" width="240" height="240" loading="lazy"><span><b>${esc(it.participants || who(it).name)}</b><small>${roleLine(who(it))}</small></span></span>` : it.participants ? `<span class="it-p">${esc(it.participants)}</span>` : ""}</span>`;
           return `<li class="rv${s ? " is-song" : ""}${it.category === "message" ? " is-big" : ""}">${s ? `<a href="${songLink(s)}">${body}<span class="cue">${cue(s)}</span></a>` : `<div>${body}</div>`}</li>`;
         }).join("")}</ol>
       </section>`).join("")}

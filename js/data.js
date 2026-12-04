@@ -47,8 +47,10 @@
       const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
       const m = lines.length && lines[0].match(/^\[(.+)\]$/);
       const label = m ? (lines.shift(), m[1]) : "";
+      const h = label.match(/^#\s*([^|]+?)\s*(?:\|\s*(.+))?$/);     // [# Song title | Language] starts a song inside a medley
+      if (h) return { part: true, label: h[1], tag: h[2] || "", lines };
       return { label, chorus: /chorus|refrain|pallavi/i.test(label), lines };
-    }).filter(b => b.lines.length);
+    }).filter(b => b.part || b.lines.length);
   }
 
   function check(schedule) {

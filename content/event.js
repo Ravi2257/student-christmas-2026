@@ -29,12 +29,16 @@ SITE.event = {
   welcome: "Welcome to a day of joyful fellowship, worship and thanksgiving, as we come together to celebrate the birth of our Lord and Saviour Jesus Christ.",
   invitationLine: "We would be honoured by your presence.",
 
+  // The Home page section with the photos of the people in SITE.people (schedule.js)
+  peopleEyebrow: "From our Elders",
+  peopleHeading: "Prayer & the Word",
+
   // The only clock times shown anywhere on the website.
   // The Program page uses these too (see "anchorId" in schedule.js).
   anchors: [
     { id: "breakfast", title: "Breakfast & Fellowship", time: "8:30 AM",              timeNote: "until 9:15 AM" },
     { id: "program",   title: "Program Begins",         time: "9:15 AM",              timeNote: "" },
-    { id: "lunch",     title: "Lunch",                  time: "12:41 PM",             timeNote: "approximately" }
+    { id: "lunch",     title: "Lunch",                  time: "1:00 PM",              timeNote: "" }
   ],
 
   // Scripture phrases in the moving gold band on the Home page

@@ -26,23 +26,23 @@ SITE.songs = [
   { id: "o-come-all-ye",    title: "O Come, Ye All",   subtitle: "O Come, All Ye Faithful", language: "English",
     participants: "singers", singAlong: true, show: true, displayOrder: 10 },
 
-  { id: "bible-index-song", title: "Bible Index Song", subtitle: "", language: "",
+  { id: "bible-index-song", title: "Bible Index Song", subtitle: "Sunday School Song", language: "English",
     participants: "Sunday School Kids", singAlong: false, show: true, displayOrder: 20 },
 
-  { id: "spanish-song",     title: "Spanish Song",     subtitle: "", language: "Spanish",
+  { id: "spanish-song",     title: "Alto, Escúchame",  subtitle: "", language: "Spanish",
     participants: "Spanish Team", singAlong: false, show: true, displayOrder: 30 },
 
-  { id: "kanyaka-garbhamu", title: "Kanyaka Garbhamu", subtitle: "కన్యక గర్భము", language: "Telugu",
+  { id: "thoorpu-dikku",    title: "Thoorpu Dikku",    subtitle: "తూర్పు దిక్కు చుక్క బుట్టె", language: "Telugu",
     participants: "singers", singAlong: true, show: true, displayOrder: 40 },
 
-  { id: "carol-medley",     title: "Carols",           subtitle: "", language: "Telugu, English, Spanish, Hindi",
-    participants: "Coordinated by Suresh, with the Spanish group", singAlong: true, numbered: false, show: true, displayOrder: 50 },
+  { id: "kanyaka-garbhamu", title: "Kanyaka Garbhamu", subtitle: "కన్యక గర్భము", language: "Telugu",
+    participants: "singers", singAlong: true, show: true, displayOrder: 50 },
 
-  { id: "farrington-song",  title: "Song by the Farrington Family", subtitle: "", language: "",
-    participants: "", singAlong: false, show: true, displayOrder: 60 },
+  { id: "carol-medley",     title: "Carols",           subtitle: "", language: "Malayalam, Hindi, Telugu, English, Spanish",
+    participants: "Coordinated by Suresh, with the Spanish group", singAlong: true, numbered: false, show: true, displayOrder: 60 },
 
-  { id: "thoorpu-dikku",    title: "Thoorpu Dikku",    subtitle: "తూర్పు దిక్కు", language: "Telugu",
-    participants: "singers", singAlong: true, show: true, displayOrder: 70 },
+  { id: "farrington-song",  title: "What Can I Give Him?", subtitle: "", language: "English",
+    participants: "Farrington Family", singAlong: false, show: true, displayOrder: 70 },
 
   { id: "o-devaa",          title: "O Devaa",          subtitle: "ఓ దేవా", language: "Telugu",
     participants: "singers", singAlong: true, show: true, displayOrder: 80 },

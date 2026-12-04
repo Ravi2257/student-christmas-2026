@@ -8,7 +8,15 @@
   let pref = get("ly-version") || "", awake = null, wantAwake = false, focus = false, current = null;
 
   const L = window.LYRICS = { active: () => !!current };
-  const stanza = s => `<div class="st${s.chorus ? " ch" : ""}">${s.label ? `<h3>${esc(s.label)}</h3>` : ""}${s.lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+  const lines = s => s.lines.map(l => `<p${te(l)}>${esc(l)}</p>`).join("");
+  const stanza = (s, k, vi) => s.part
+    ? `<h2 class="ly-part" id="part-${vi}-${k}"><small>${esc(s.tag)}</small><span${te(s.label)}>${esc(s.label)}</span></h2>${s.lines.length ? `<div class="st">${lines(s)}</div>` : ""}`
+    : `<div class="st${s.chorus ? " ch" : ""}">${s.label ? `<h3>${esc(s.label)}</h3>` : ""}${lines(s)}</div>`;
+  /* a medley: a row of chips that jump to each song in it */
+  const jumps = (x, vi) => {
+    const p = x.stanzas.map((s, k) => [s, k]).filter(([s]) => s.part);
+    return p.length > 1 ? `<nav class="ly-jump" aria-label="Songs in this medley">${p.map(([s, k], i) => `<a href="#part-${vi}-${k}"><b>${i + 1}</b><span${te(s.label)}>${esc(s.label)}</span></a>`).join("")}</nav>` : "";
+  };
 
   L.html = id => {
     const s = DATA.song(id); if (!s) return null;
@@ -31,10 +39,10 @@
           <h1 tabindex="-1">${esc(s.title)}</h1>
           ${s.subtitle ? `<p class="ly-s"${te(s.subtitle)}>${esc(s.subtitle)}</p>` : ""}
           ${s.participants && !s.singAlong ? `<p class="ly-p">${esc(s.participants)}</p>` : ""}
-          ${s.versions.length > 1 ? `<div class="seg" role="group" aria-label="Choose lettering">${s.versions.map((x, k) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${esc(x.label)}</button>`).join("")}</div>` : ""}
+          ${s.versions.length > 1 ? `<div class="seg" role="group" aria-label="Choose lettering">${s.versions.map((x, k) => `<button type="button" data-v="${k}" aria-pressed="${k === v}"${te(x.label)}>${esc(x.label)}</button>`).join("")}</div>` : ""}
         </header>
         <div class="ly-t">${s.versions.length
-          ? s.versions.map((x, k) => `<div class="ver" lang="${esc(x.lang || "en")}" data-k="${k}"${k === v ? "" : " hidden"}>${x.stanzas.map(stanza).join("")}</div>`).join("")
+          ? s.versions.map((x, k) => `<div class="ver" lang="${esc(x.lang || "en")}" data-k="${k}"${k === v ? "" : " hidden"}>${jumps(x, k)}${x.stanzas.map((s, j) => stanza(s, j, k)).join("")}</div>`).join("")
           : `<div class="soon">${ICON.star}<p>${s.singAlong ? "The words for this song will appear here soon." : "A special song. Sit back and listen."}</p>${s.singAlong ? `<small>Lyrics not added yet</small>` : ""}</div>`}</div>
         ${s.singAlong && s.participants ? `<p class="ly-by">Led by ${esc(s.participants.replace(/^Coordinated by /, ""))}</p>` : ""}
       </div>

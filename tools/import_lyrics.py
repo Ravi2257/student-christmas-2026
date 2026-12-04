@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "content" / "lyrics.js"
 SHEETS = Path.home() / "Downloads" / "WBC"
 MAIN = SHEETS / "WBC Student Christmas Songs.docx"
-YOUTH = SHEETS / "Youth Christmas Songs.docx"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
@@ -94,9 +93,10 @@ def stanzas(cell):
             merged[-1] += "\n" + b
         else:
             merged.append(b)
+    key = lambda b: " ".join(re.sub(r"^\d+\.\s*", "", b).split()[:2]).lower()
     seen = {}
     for b in merged:
-        seen[b.split()[0].lower()] = seen.get(b.split()[0].lower(), 0) + 1
+        seen[key(b)] = seen.get(key(b), 0) + 1
     out, verse = [], 0
     for i, b in enumerate(merged):
         m = re.match(r"(\d+)\.\s*", b)
@@ -104,7 +104,7 @@ def stanzas(cell):
             out.append(f"[Verse {m.group(1)}]\n{b[m.end():]}")
         elif i == 0 and "||" in b:
             out.append("[Chorus]\n" + re.sub(r"\s*\|\|[^|]*\|\|\s*$", "", b))
-        elif seen[b.split()[0].lower()] > 1:
+        elif seen[key(b)] > 1:
             out.append("[Refrain]\n" + b)
         elif "||" in merged[0]:
             verse += 1
@@ -114,45 +114,160 @@ def stanzas(cell):
     return "\n\n".join(out)
 
 
-def table_after(items, pattern):
-    hit = False
-    for kind, v in items:
-        if kind == "p" and re.search(pattern, v, re.I):
-            hit = True
-        elif kind == "t" and hit:
-            return [("Telugu", "te", stanzas(v[0])), ("English letters", "te-Latn", stanzas(v[1]))]
+TE, EN = ("తెలుగు", "te"), ("English", "te-Latn")
+CHORD = re.compile(r"^(?:(?:DO|RE|MI|FA|SOL|LA|SI)(?:m|7|maj7|sus4)*|\(.*?\)|\.+)$")
+
+
+def is_chord_line(line):
+    """'SOL  DO  RE' or 'DO (Que alegria es ser)  RE': guitar chords, not words."""
+    line = re.sub(r"\(.*?\)", " ", line.replace("　", " "))
+    words = line.split()
+    return bool(words) and all(CHORD.match(w) for w in words)
+
+
+def sections(items):
+    """Split the song sheet at its bold numbered titles -> {title: [items]}."""
+    out, cur = {}, None
+    for kind, v, title in items:
+        if title and v.strip():
+            cur = v.strip()
+            out[cur] = []
+        elif cur:
+            out[cur].append((kind, v))
+    return out
+
+
+def read_titled(path):
+    body = ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W + "body")
+    items = []
+    for el in body:
+        if el.tag == W + "p":
+            st = el.find(f"{W}pPr/{W}pStyle")
+            titled = st is not None and st.get(W + "val") == "ListParagraph" and el.find(f".//{W}b") is not None
+            items.append(("p", para(el), titled))
+        elif el.tag == W + "tbl":
+            cells = {}
+            for tr in el.iter(W + "tr"):
+                for i, tc in enumerate(tr.findall(W + "tc")):
+                    cells.setdefault(i, []).extend(para(p) for p in tc.iter(W + "p"))
+            items.append(("t", ["\n".join(cells[i]) for i in sorted(cells)], False))
+    return items
+
+
+def plain(part, group=0):
+    """Paragraphs -> stanzas. Blank paragraphs split verses. Chords are dropped,
+    'CORO:' / 'Chorus' / 'Verse 1' lines become labels, dotted stretches are joined."""
+    blocks, cur = [], []
+    for kind, v in part:
+        if kind != "p":
+            continue
+        for line in tidy(v).split("\n") if v.strip() else [""]:
+            line = re.sub(r"\.{3,}", "", line).strip()
+            if not line or line in ("…",):
+                if cur and not (len(cur) == 1 and cur[0].startswith("[")):
+                    blocks.append(cur)
+                    cur = []
+                continue
+            if is_chord_line(line):
+                continue
+            m = re.fullmatch(r"\[?(CORO|Coro|Chorus|Intro(?: \(Slow\))?|Verse \d+|Slow)\]?:?", line)
+            if m:
+                if cur:
+                    blocks.append(cur)
+                cur = ["[" + {"CORO": "Chorus", "Coro": "Chorus"}.get(m.group(1), m.group(1)) + "]"]
+                continue
+            n = re.match(r"(\d+)\.\s+", line)
+            if n and not cur:
+                cur = [f"[Verse {n.group(1)}]"]
+                line = line[n.end():]
+            cur.append(line)
+    if cur:
+        blocks.append(cur)
+    blocks = [b for b in blocks if any(not l.startswith("[") for l in b)]
+    if group and len(blocks) == 1 and len(blocks[0]) % group == 0 and len(blocks[0]) > group:
+        b = blocks[0]
+        blocks = [b[i:i + group] for i in range(0, len(b), group)]
+    return "\n\n".join("\n".join(b) for b in blocks)
+
+
+def pair(a, b):
+    """Two columns of one song. The English-letters column gets the Telugu column's labels."""
+    slow = lambda c: stanzas(re.sub(r"^Slow:\s*", "[Slow]\n", c.strip()))
+    a, b = slow(a), slow(b)
+    A, B = a.split("\n\n"), b.split("\n\n")
+    if len(A) == len(B):
+        lab = lambda x: x.split("\n", 1)[0] if x.startswith("[") else ""
+        body = lambda x: x.split("\n", 1)[1] if x.startswith("[") else x
+        b = "\n\n".join((lab(x) + "\n" if lab(x) else "") + body(y) for x, y in zip(A, B))
+    return a, b
+
+
+def table(part):
+    for kind, v in part:
+        if kind == "t":
+            a, b = pair(v[0], v[1])
+            return [(*TE, a), (*EN, b)]
     return None
 
 
-def medley(items):
-    out, going = [], False
-    for kind, v in items:
-        if kind != "p":
+def first_line(text):
+    for l in text.split("\n"):
+        l = l.strip()
+        if l and not l.startswith("["):
+            return re.sub(r"[\s,.;:!…(\d)]+$", "", l)[:48]
+    return ""
+
+
+def carols(part):
+    """The carol sheet: several carols in a row. Each gets a heading; the
+    Telugu / English tabs differ only where the sheet has both columns."""
+    starts = [("Malayalam", r"^Gabrielinte", None), ("Hindi", r"^Intro", "Shor Duniya Mein"),
+              ("Telugu", r"^[ఀ-౿]", None), ("English", r"^1\. He rules|^Joy to the world", "Joy to the World"),
+              ("Spanish", r"^Feliz Navidad", "Feliz Navidad"), ("English", r"^\s*\[Chorus\]|wish you a merry", "We Wish You a Merry Christmas")]
+    cut, k = [[] for _ in starts], -1
+    tbl = None
+    for kind, v in part:
+        if kind == "t":
+            tbl = v
             continue
-        if re.search("mashup", v, re.I):
-            going = True
+        if k + 1 < len(starts) and re.search(starts[k + 1][1], v.strip(), re.I):
+            k += 1
+        if k >= 0:
+            cut[k].append((kind, v))
+    te_out, en_out = [], []
+    for (lang, _, name), chunk in zip(starts, cut):
+        text = plain(chunk)
+        if not text:
             continue
-        if going:
-            out.append(re.sub(r"^\s*\d+\.\s*", "\n", re.sub(r"^\s*(Chorus|Verse \d+)\s*$", r"\n[\1]", tidy(v))))
-    return [("Lyrics", "mul", tidy("\n".join(out)))] if going else None
+        head = f"[# {name or first_line(text)} | {lang}]"
+        te_out.append(head + "\n\n" + text)
+        en_out.append(head + "\n\n" + text)
+    if tbl:
+        a, b = pair(tbl[0], tbl[1])
+        te_out.append(f"[# {first_line(a)} | Telugu]\n\n{a}")
+        en_out.append(f"[# {first_line(b)} | Telugu]\n\n{b}")
+    if not te_out:
+        return None
+    return [("తెలుగు", "mul", "\n\n".join(te_out)), ("English", "mul", "\n\n".join(en_out))]
 
 
 def collect():
-    main, youth = read(MAIN), read(YOUTH)
-    one = lambda t: [("Lyrics", "en", t)] if t else None
+    sec = sections(read_titled(MAIN))
+    find = lambda pat: next((v for k, v in sec.items() if re.search(pat, k, re.I)), None)
+    one = lambda part, lang="en", group=0: [("Lyrics", lang, plain(part, group))] if part else None
     return {
-        # the three verses on the 2026 sheet, taken from the clean (unhyphenated) copy
-        "o-come-all-ye": one(hymn(youth, r"1 O come, all ye", keep={1, 3, 4})),
-        "hark-the-herald": one(hymn(main, r"1 Hark")),
-        "kanyaka-garbhamu": table_after(main, r"^Kanyaka"),
-        "o-devaa": table_after(main, r"^O Deva"),
-        "thoorpu-dikku": table_after(youth, r"తూర్పు దిక్కు"),
-        "carol-medley": medley(main),
+        "bible-index-song": one(find(r"Sunday School")),
+        "spanish-song": one(find(r"Escúchame|Escuchame"), "es"),
+        "thoorpu-dikku": table(find(r"Thoorpu")),
+        "kanyaka-garbhamu": table(find(r"Kanyaka")),
+        "farrington-song": one(find(r"What can I give"), "en", 4),
+        "o-devaa": table(find(r"O Deva")),
+        "carol-medley": carols(find(r"Carol")),
     }
 
 
 def main(wanted, target=TARGET):
-    for f in (MAIN, YOUTH):
+    for f in (MAIN,):
         if not f.exists():
             sys.exit(f"Song sheet not found: {f}")
     text = target.read_text(encoding="utf-8")

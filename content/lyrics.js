@@ -9,6 +9,7 @@
        [Chorus] and [Refrain] are highlighted automatically.
      - One song can have several versions, for example Telugu script and
        English letters. People switch between them with a button.
+     - A heading for one song inside a medley:   [# Joy to the World | English]
 
    An empty text shows "Lyrics coming soon" on the website.
    Keep the BEGIN / END lines, the import tool uses them.
@@ -58,20 +59,21 @@ O come, let us adore Him, Christ, the Lord!
 
   /* BEGIN spanish-song */
   "spanish-song": [
-    { label: "Lyrics", lang: "en", text: `` }
+    { label: "Lyrics", lang: "es", text: `` }
   ],
   /* END spanish-song */
 
   /* BEGIN kanyaka-garbhamu */
   "kanyaka-garbhamu": [
-    { label: "Telugu", lang: "te", text: `` },
-    { label: "English letters", lang: "te-Latn", text: `` }
+    { label: "తెలుగు", lang: "te", text: `` },
+    { label: "English", lang: "te-Latn", text: `` }
   ],
   /* END kanyaka-garbhamu */
 
   /* BEGIN carol-medley */
   "carol-medley": [
-    { label: "Lyrics", lang: "en", text: `` }
+    { label: "తెలుగు", lang: "te", text: `` },
+    { label: "English", lang: "te-Latn", text: `` }
   ],
   /* END carol-medley */
 
@@ -83,15 +85,15 @@ O come, let us adore Him, Christ, the Lord!
 
   /* BEGIN thoorpu-dikku */
   "thoorpu-dikku": [
-    { label: "Telugu", lang: "te", text: `` },
-    { label: "English letters", lang: "te-Latn", text: `` }
+    { label: "తెలుగు", lang: "te", text: `` },
+    { label: "English", lang: "te-Latn", text: `` }
   ],
   /* END thoorpu-dikku */
 
   /* BEGIN o-devaa */
   "o-devaa": [
-    { label: "Telugu", lang: "te", text: `` },
-    { label: "English letters", lang: "te-Latn", text: `` }
+    { label: "తెలుగు", lang: "te", text: `` },
+    { label: "English", lang: "te-Latn", text: `` }
   ],
   /* END o-devaa */
 
