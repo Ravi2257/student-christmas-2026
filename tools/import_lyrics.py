@@ -193,6 +193,18 @@ def plain(part, group=0):
 def pair(a, b):
     """Two columns of one song. The English-letters column gets the Telugu column's labels."""
     slow = lambda c: stanzas(re.sub(r"^Slow:\s*", "[Slow]\n", c.strip()))
+    blocks = lambda c: [x for x in re.split(r"\n\s*\n", tidy(c)) if x.strip()]
+    A0, B0 = blocks(a), blocks(b)
+    if len(A0) != len(B0):
+        # one column is missing a blank line: cut the other column at the same line counts
+        lines = [l for x in B0 for l in x.split("\n")]
+        sizes = [x.count("\n") + 1 for x in A0]
+        if sum(sizes) == len(lines):
+            out, i = [], 0
+            for n in sizes:
+                out.append("\n".join(lines[i:i + n]))
+                i += n
+            b = "\n\n".join(out)
     a, b = slow(a), slow(b)
     A, B = a.split("\n\n"), b.split("\n\n")
     if len(A) == len(B):

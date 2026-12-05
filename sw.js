@@ -1,9 +1,9 @@
 /* Keeps the program and lyrics working if the Wi-Fi drops.
    Always tries the network first, so edits appear straight away. */
-const CACHE = "christmas-2026-v4";
+const CACHE = "christmas-2026-v5";
 const SHELL = ["./", "index.html", "css/base.css", "css/pages.css",
   "js/boot.js", "js/data.js", "js/icons.js", "js/snow.js", "js/motion.js", "js/pages.js", "js/lyrics-view.js", "js/form.js", "js/app.js",
-  "content/event.js", "content/songs.js", "content/lyrics.js", "content/schedule.js", "content/contact.js",
+  "content/event.js", "content/songs.js", "content/lyrics.js", "content/meanings.js", "content/schedule.js", "content/contact.js",
   "assets/nativity-sm.webp", "assets/pine-top.webp", "assets/pine-bottom.webp",
   "assets/westville-bible-chapel-logo.png", "assets/christ-ambassadors-emblem.png", "assets/garland.webp", "assets/head-star.webp", "assets/head-bethlehem.webp", "assets/head-stable.webp", "assets/chapel.webp", "assets/christ-ambassadors-instagram-qr.jpeg", "assets/favicon.svg", "assets/people/bill.webp", "assets/people/eduardo.webp", "assets/people/bill-face.webp", "assets/people/eduardo-face.webp"];
 

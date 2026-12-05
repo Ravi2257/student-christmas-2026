@@ -8,7 +8,7 @@
   let pref = get("ly-version") || "", awake = null, wantAwake = false, focus = false, current = null;
 
   const L = window.LYRICS = { active: () => !!current };
-  const lines = s => s.lines.map(l => `<p${te(l)}>${esc(l)}</p>`).join("");
+  const lines = s => s.lines.map(l => /^- /.test(l) ? `<p class="li"${te(l)}>${esc(l.slice(2))}</p>` : `<p${te(l)}>${esc(l)}</p>`).join("");
   const stanza = (s, k, vi) => s.part
     ? `<h2 class="ly-part" id="part-${vi}-${k}"><small>${esc(s.tag)}</small><span${te(s.label)}>${esc(s.label)}</span></h2>${s.lines.length ? `<div class="st">${lines(s)}</div>` : ""}`
     : `<div class="st${s.chorus ? " ch" : ""}">${s.label ? `<h3>${esc(s.label)}</h3>` : ""}${lines(s)}</div>`;
@@ -42,7 +42,7 @@
           ${s.versions.length > 1 ? `<div class="seg" role="group" aria-label="Choose lettering">${s.versions.map((x, k) => `<button type="button" data-v="${k}" aria-pressed="${k === v}"${te(x.label)}>${esc(x.label)}</button>`).join("")}</div>` : ""}
         </header>
         <div class="ly-t">${s.versions.length
-          ? s.versions.map((x, k) => `<div class="ver" lang="${esc(x.lang || "en")}" data-k="${k}"${k === v ? "" : " hidden"}>${jumps(x, k)}${x.stanzas.map((s, j) => stanza(s, j, k)).join("")}</div>`).join("")
+          ? s.versions.map((x, k) => `<div class="ver${x.meaning ? " meaning" : ""}" lang="${esc(x.lang || "en")}" data-k="${k}"${k === v ? "" : " hidden"}>${jumps(x, k)}${x.stanzas.map((s, j) => stanza(s, j, k)).join("")}</div>`).join("")
           : `<div class="soon">${ICON.star}<p>${s.singAlong ? "The words for this song will appear here soon." : "A special song. Sit back and listen."}</p>${s.singAlong ? `<small>Lyrics not added yet</small>` : ""}</div>`}</div>
         ${s.singAlong && s.participants ? `<p class="ly-by">Led by ${esc(s.participants.replace(/^Coordinated by /, ""))}</p>` : ""}
       </div>
@@ -83,7 +83,9 @@
   document.addEventListener("click", e => {
     const b = e.target.closest(".ly button"); if (!b) return;
     if (b.dataset.v) {
-      const s = DATA.song(current); pref = s.versions[b.dataset.v].label; put("ly-version", pref);
+      const s = DATA.song(current), picked = s.versions[b.dataset.v];
+      if (!picked.meaning) { pref = picked.label; put("ly-version", pref); }   // the next song still opens on its words
+      if (picked.meaning) window.scrollTo({ top: 0 });
       document.querySelectorAll(".ly .seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       document.querySelectorAll(".ly .ver").forEach(x => { x.hidden = x.dataset.k !== b.dataset.v; });
     }

@@ -21,6 +21,8 @@
     D.songs = SITE.songs.filter(s => s.show !== false).sort((a, b) => place(a) - place(b)).map(s => {
       const versions = (SITE.lyrics[s.id] || []).filter(v => v.text && v.text.trim())
         .map(v => ({ label: v.label, lang: v.lang, stanzas: parse(v.text) }));
+      const about = SITE.meanings && SITE.meanings[s.id];               // the "Meaning" tab, from meanings.js
+      if (about && about.trim()) versions.push({ label: "Meaning", lang: "en", meaning: true, stanzas: parse(about) });
       return Object.assign({}, s, { participants: group(s.participants), number: s.numbered === false ? null : ++n, versions, inProgram: s.id in pos });
     });
     D.song = id => D.songs.find(s => s.id === id);

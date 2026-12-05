@@ -213,6 +213,9 @@ vinta vinta yentho vinta yesu keerthipradha
 [# Gabrielinte Darshana Saaphalyamaayi | Malayalam]
 
 Gabrielinte Darshana Saaphalyamaayi
+Sarva Lokarkkum Nanmayekum Kaarunyamaai ( slow)
+
+Gabrielinte Darshana Saaphalyamaayi
 Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
@@ -221,6 +224,8 @@ Gabrielinte Darshana Saaphalyamaayi
 Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
+
+Interlude --
 
 Vinnil Thaarakal Pulki Thookie…
 Mannil Thoriya Naadangal Paadi…
@@ -234,6 +239,12 @@ Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
 
+(repeat)
+Bethlaheminte Maariloraaromal
+Unnipirannallo…
+Bethlaheminte Maariloraaromal
+Unnipirannallo…
+
 [# Shor Duniya Mein | Hindi]
 
 [Intro (Slow)]
@@ -242,7 +253,7 @@ Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
 
 [Chorus]
-Shor duniya mei, shor duniya mei
+Shor duniya mei…, shor duniya mei…
 Shor duniya mei ye ho gaya (2)
 Aaj paida…. Aaj paida… Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
@@ -250,12 +261,13 @@ Aaj Paida Masih Ho Gaya
 [Verse 1]
 Gadariye Raat Mein Bhedon Ko Cha..rarahe The (4)
 Doot Sandesh Unhe Degaya (2)
-Aaj paida Masih ho gaya
+Aaj paida…. Aaj paida… Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
 
-Shor duniya mei, shor duniya mei
 Shor duniya mei ye ho gaya (2)
 Aaj paida Masih ho gaya
+Aaj Paida Masih Ho Gaya
+Aaj Paida Masih Ho Gaya
 Aaj Paida Masih Ho Gaya
 
 [# ఇళ్లలోన పండుగంట కళ్ళలోన కాంతులంట | Telugu]
@@ -319,26 +331,32 @@ From the bottom of our heart
 
 [Slow]
 నువ్వు బోయే దారిలో యెరూషలేం గుడికాడ
-అచ్చ కలువ పూల తోటో యేసయ్య ​//2//
+అచ్చ కలువ పూల తోటో యేసయ్య ​(SLOW)
 
 Main:
 నువ్వు బోయే దారిలో యెరూషలేం గుడికాడ //2//
 అచ్చ కలువ పూల తోట​ యేసయ్య ​//2//
 
 [Verse 1]
-సన్న సన్న బైబిల్లు సంచుల్లో పెట్టుకొని ​//4//
+సన్న సన్న బైబిల్లు సంచుల్లో పెట్టుకొని ​//2//
 సారోలె బయలెల్లినారె యేసయ్య ​//2//
 పాపములు బాపినారె యేసయ్య ​//2// నువ్వు ​//
 
 [Verse 2]
-దోడు దొడ్డు బైబిల్లు దోసిల్లో పెట్టుకొని ​//4//
+దోడు దొడ్డు బైబిల్లు చేతుల్లో పెట్టుకొని ​//2//
 దొరోల్లే బయలెల్లినారె యేసయ్య //2//
 దోషములను బాపినారె యేసయ్య //2// నువ్వు ​//
+
+నువ్వు బోయే దారిలో యెరూషలేం గుడికాడ //2//
+అచ్చ కలువ పూల తోట​ యేసయ్య ​//4//
 ` },
     { label: "English", lang: "mul", text: `
 [# Gabrielinte Darshana Saaphalyamaayi | Malayalam]
 
 Gabrielinte Darshana Saaphalyamaayi
+Sarva Lokarkkum Nanmayekum Kaarunyamaai ( slow)
+
+Gabrielinte Darshana Saaphalyamaayi
 Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
@@ -347,6 +365,8 @@ Gabrielinte Darshana Saaphalyamaayi
 Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
+
+Interlude --
 
 Vinnil Thaarakal Pulki Thookie…
 Mannil Thoriya Naadangal Paadi…
@@ -360,6 +380,12 @@ Sarva Lokarkkum Nanmayekum Kaarunyamaai
 Bethlaheminte Maariloraaromal
 Unnipirannallo…
 
+(repeat)
+Bethlaheminte Maariloraaromal
+Unnipirannallo…
+Bethlaheminte Maariloraaromal
+Unnipirannallo…
+
 [# Shor Duniya Mein | Hindi]
 
 [Intro (Slow)]
@@ -368,7 +394,7 @@ Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
 
 [Chorus]
-Shor duniya mei, shor duniya mei
+Shor duniya mei…, shor duniya mei…
 Shor duniya mei ye ho gaya (2)
 Aaj paida…. Aaj paida… Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
@@ -376,12 +402,13 @@ Aaj Paida Masih Ho Gaya
 [Verse 1]
 Gadariye Raat Mein Bhedon Ko Cha..rarahe The (4)
 Doot Sandesh Unhe Degaya (2)
-Aaj paida Masih ho gaya
+Aaj paida…. Aaj paida… Aaj paida Masih ho gaya
 Aaj Paida Masih Ho Gaya
 
-Shor duniya mei, shor duniya mei
 Shor duniya mei ye ho gaya (2)
 Aaj paida Masih ho gaya
+Aaj Paida Masih Ho Gaya
+Aaj Paida Masih Ho Gaya
 Aaj Paida Masih Ho Gaya
 
 [# ఇళ్లలోన పండుగంట కళ్ళలోన కాంతులంట | Telugu]
@@ -457,9 +484,12 @@ Nuvuboye darilo Yerushalem gudikaada //2//
 Sana sanna bibilu snchullo pettukoni //4//
 Saarole bayalellinaare Yesayya //2//
 Papamulu baapinaare Yesayya //2//Nuvu//
-2.Dodu doddu Bibilu dosillo pettukoni //4//
+2.Dodu doddu Bibilu chethillo pettukoni //2//
 Dorolle bayalellinaare Yesayya //2//
 Doshamulanu baapinaare Yesayya //2//Nuvu//
+
+Nuvuboye darilo Yerushalem gudikaada //2//
+​Achha kaluvapoola tota Yesayya //4//
 ` }
   ],
   /* END carol-medley */
@@ -503,11 +533,10 @@ My gift that I bring
   /* BEGIN thoorpu-dikku */
   "thoorpu-dikku": [
     { label: "తెలుగు", lang: "te", text: `
-[Chorus]
 తూర్పు దిక్కు చుక్క బుట్టె
 మేరమ్మా – ఓ మరియమ్మా (2)
 చుక్కను జూచి మేము వచ్చినాము
-మొక్కి పోవుటకు (2)
+మొక్కి పోవుటకు (2) //2//
 
 [Verse 1]
 బెత్లెహేము పురము లోని బాలుడమ్మా
@@ -526,9 +555,34 @@ My gift that I bring
 బాల యేసు నొద్దకు (2)
 బంగారు పాదముల మ్రొక్కెదము
 బహుగ పాడెదము (2) ||తూర్పు దిక్కు||
+
+చుక్కను జూచి మేము వచ్చినాము
+మొక్కి పోవుటకు (2)
+
+తార వెలిసింది ఆ నింగిలో ధరణి మురిసింది
+దూత వచ్చింది సువార్తను మాకు తెలిపింది (2)
+రాజులకు రాజు పుట్టాడని
+యూదుల రాజు ఉదయించాడని (2) ||తార||
+
+మందను విడచి మమ్మును మరచి
+మేమంతా కలిసి వెళ్ళాములే
+ఆ ఊరిలో ఆ పాకలో
+స్తుతి గానాలు పాడాములే (2)
+సంతోషమే ఇక సంబరమే
+లోక రక్షణ ఆనందమే
+స్తోత్రార్పణే మా రారాజుకే
+ఇది క్రిస్మస్ ఆర్భాటమే ||తార||
+
+బంగారమును సాంబ్రాణియు
+బోళంబును తెచ్చాములే
+ఆ యింటిలో మా కంటితో
+నిను కనులారా గాంచాములే (2)
+మా ఇమ్మానుయేలువు నీవేనని
+నిను మనసారా కొలిచాములే
+మా యూదుల రాజువు నీవేనని
+నిను ఘనపరచి పొగిడాములే ||తార||
 ` },
     { label: "English", lang: "te-Latn", text: `
-[Chorus]
 Thoorpu Diku Chukka Butte
 Merammaa – O Mariyamma (2)
 Chukkanu Joochi Memu Vachchinaamu
@@ -551,6 +605,32 @@ Bangaaram Saambraani Bolam
 Thechchinaamu – Baala Yesu Noddaku (2)
 Bangaaru Paadamula Mrokkedamu
 Bahuga Paadedamu (2) ||Thoorpu Diku||
+
+Chukkanu Joochi Memu Vachchinaamu
+Mokki Povutaku (2) ||Thoorpu Diku||
+
+Thaara Velisindi Aa Ningilo Dharani Murisindi
+Dootha Vachchindi Suvaarthanu Maaku Thelipindi (2)
+Raajulaku Raaju Puttaadani
+Yoodula Raaju Udayinchaadani (2) ||Thaara||
+
+Mandanu Vidachi Mammunu Marachi
+Memanthaa Kalisi Vellaamule
+Aa Oorilo Aa Paakalo
+Sthuthi Gaanaalu Paadaamule (2)
+Santhoshame Ika Sambarame
+Loka Rakshana Aanandame
+Sthothraarpane Maa Raaraajuke
+Idi Christmas Aarbhaatame ||Thaara||
+
+Bangaaramunu Saambraaniyu
+Bolambunu Thechchaamule
+Aa Yintilo Maa Kantitho
+Ninu Kanulaaraa Gaanchaamule (2)
+Maa Immaanuyeluvu Neevenani
+Ninu Manasaaraa Kolichaamule
+Maa Yoodula Raajuvu Neevenani
+Ninu Ghanaparachi Pogidaamule ||Thaara||
 ` }
   ],
   /* END thoorpu-dikku */
