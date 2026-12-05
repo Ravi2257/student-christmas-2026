@@ -36,7 +36,6 @@ SITE.schedule = [
   { id: "song-kanyaka",        category: "song",         songId: "kanyaka-garbhamu",                                       displayOrder: 170 },
   { id: "carols",              category: "carols",       songId: "carol-medley",                                           displayOrder: 180 },
   { id: "quiz",                category: "quiz",         title: "Quiz",                                                    displayOrder: 190 },
-  { id: "skit-disciples",      category: "skit",         title: "Skit: Disciples",                                         displayOrder: 200 },
   { id: "message-prayer",      category: "prayer",       title: "Message Prayer",        participants: "Gerry Bennett",    displayOrder: 210 },
   { id: "message",             category: "message",      title: "Message",               participants: "Edward Sarabia",   person: "eduardo", displayOrder: 220 },
   { id: "song-farrington",     category: "song",         songId: "farrington-song",                                        displayOrder: 230 },
